@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Productos | Naxo’s Barber</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <a href="../index.html">Inicio</a>
+    </nav>
+  </header>
+
+  <h1>Nuestros Productos</h1>
+
+  <main id="productos-container">
+    <!-- Productos se insertarán aquí con JS -->
+  </main>
+
+  <footer class="footer">
+    &copy; 2025 Naxo’s Barber. Todos los derechos reservados.
+  </footer>
+
+  <script src="../productos.js"></script>
+
+<!-- Botón flotante -->
+<button class="btn-flotante-carrito" onclick="abrirCarritoModal()">
+  🛒 <span id="contador-carrito">0</span>
+</button>
+
+<!-- Modal del carrito -->
+<div id="carrito-modal" class="modal-carrito">
+  <div class="modal-contenido">
+    <span class="cerrar" onclick="cerrarCarritoModal()">&times;</span>
+    <h2>Tu carrito</h2>
+    <div id="carrito-lista"></div>
+    <div id="carrito-total" class="total-carrito"></div>
+
+    <div class="modal-botones">
+      <button onclick="vaciarCarrito()" class="btn-vaciar">Vaciar carrito 🗑️</button>
+      <button onclick="irAPagar()" class="btn-pagar">Ir a pagar 💳</button>
+    </div>
+
+    <button onclick="cerrarCarritoModal()" class="btn-cerrar-modal">Seguir Comprando</button>
+  </div>
+</div>
+
+
+</body>
+</html>

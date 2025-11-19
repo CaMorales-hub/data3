@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tu Carrito</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="../index.html">Inicio</a>
+      <a href="productos.html">Seguir comprando</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Carrito de Compras</h1>
+    <div id="lista-carrito"></div>
+  </main>
+
+  <script>
+    const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+    const contenedor = document.getElementById('lista-carrito');
+
+    if (carrito.length === 0) {
+      contenedor.innerHTML = "<p>Tu carrito está vacío 💔</p>";
+    } else {
+      carrito.forEach(producto => {
+        const item = document.createElement('div');
+        item.classList.add('producto-card');
+        item.innerHTML = `
+          <h3>${producto.nombre}</h3>
+          <span class="precio">$${producto.precio.toFixed(2)}</span>
+        `;
+        contenedor.appendChild(item);
+      });
+    }
+  </script>
+
+</body>
+</html>

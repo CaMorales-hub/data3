@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro - NAXO'S</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/login_styles.css">
+</head>
+<body>
+  <div class="registro-container">
+    <h1><i class="fas fa-user-plus"></i> Crear Cuenta</h1>
+    <form id="registroForm">
+  <div class="input-group">
+    <i class="fas fa-user"></i>
+    <input type="text" name="nombre" placeholder="Nombre completo" required>
+  </div>
+  <div class="input-group">
+    <i class="fas fa-envelope"></i>
+    <input type="email" name="correo" placeholder="Correo electrónico" required>
+  </div>
+  <div class="input-group">
+    <i class="fas fa-phone"></i>
+    <input type="tel" name="telefono" placeholder="Teléfono" required>
+  </div>
+  <div class="input-group">
+    <i class="fas fa-lock"></i>
+    <input type="password" name="contrasena" placeholder="Contraseña" required>
+  </div>
+  <div class="input-group">
+    <i class="fas fa-lock"></i>
+    <input type="password" name="confirmar" placeholder="Confirmar contraseña" required>
+  </div>
+  <div class="botones">
+    <button type="submit" class="btn-registrar">Registrarme</button>
+    <button type="button" class="btn-cancelar" onclick="window.location.href='login.html'">Cancelar</button>
+  </div>
+</form>
+<div id="mensajeRegistro"></div>
+
+  </div>
+  <script>
+    document.getElementById('registroForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const form = this;
+      const pass = form.contrasena.value;
+      const confirm = form.confirmar.value;
+      if(pass !== confirm){
+        document.getElementById('mensajeRegistro').innerText = 'Las contraseñas no coinciden.';
+        return;
+      }
+      fetch('registrar_usuario.php', {
+        method: 'POST',
+        body: new FormData(form)
+      })
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('mensajeRegistro').innerText = data;
+        if(data.includes('éxito')){
+          setTimeout(() => window.location.href = 'login.html', 1500);
+        }
+      })
+      .catch(() => {
+        document.getElementById('mensajeRegistro').innerText = "Error de conexión con el servidor.";
+      });
+    });
+  </script>
+</body>
+</html>

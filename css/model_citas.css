@@ -1,0 +1,224 @@
+.modal-cita {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.7);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10000;
+}
+.modal-cita-contenido {
+  background: #181818;
+  color: #fff;
+  border-radius: 22px;
+  padding: 44px 54px 32px;
+  width: 420px;
+  box-shadow: 0 6px 32px #000a;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+}
+.cerrar-modal {
+  position: absolute;
+  top: 12px; right: 22px;
+  font-size: 2rem;
+  color: #FFD700;
+  cursor: pointer;
+}
+/* Modal de cita: más ancho en desktop */
+.modal-cita-contenido {
+  max-width: 700px;
+  width: 90vw;
+  min-width: 320px;
+}
+
+#servicioSelect, input[type="date"], input[type="time"] {
+  padding: 9px 13px;
+  border-radius: 7px;
+  border: none;
+  font-size: 1.08rem;
+  width: 100%;
+  margin-bottom: 8px;
+}
+.modal-botones {
+  display: flex;
+  gap: 15px;
+  margin-top: 12px;
+}
+.btn-dashboard {
+  background: #FFD700;
+  color: #181818;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 28px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background .2s;
+}
+.btn-cancelar {
+  background: #232323;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 22px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .2s;
+}
+.btn-dashboard:hover, .btn-cancelar:hover {
+  opacity: 0.88;
+}
+.modal-cita-contenido {
+  min-width: 390px;
+  max-width: 430px;
+  padding: 32px 32px 24px 32px;
+}
+.wizard-paso {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.wizard-paso select, .wizard-paso input[type="date"], .wizard-paso input[type="time"] {
+  font-size: 1.2em;
+  padding: 8px 12px;
+  border-radius: 7px;
+  border: 1px solid #ccc;
+}
+.wizard-paso h2 {
+  margin-bottom: 5px;
+}
+.servicios-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+  width: 100%;
+}
+
+@media (min-width: 700px) {
+  .servicios-grid {
+    grid-template-columns: 1fr 1fr;  /* Dos columnas */
+    gap: 22px;
+  }
+}
+.servicio-card {
+  background: #232323;
+  color: #fff;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 22px 22px 14px 22px;
+  font-size: 1.08rem;
+  cursor: pointer;
+  transition: border 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 10px #0003;
+  text-align: left;
+  min-height: 90px;
+  min-width: 0;
+  word-break: break-word;
+}
+.servicio-card.selected,
+.servicio-card:hover {
+  border: 2px solid #FFD700;
+  box-shadow: 0 4px 16px #ffd70033;
+  background: #232323ee;
+}
+.servicio-card .precio {
+  color: #FFD700;
+  font-weight: 700;
+  float: right;
+  font-size: 1.06rem;
+}
+.servicio-card .desc {
+  font-size: .93em;
+  color: #ccc;
+  margin-top: 2px;
+  display: block;
+}
+#btnPaso1 {
+  margin-top: 16px;
+  width: 210px;
+  font-size: 1.13em;
+}
+.modal-cita-contenido {
+  box-sizing: border-box;
+  overflow-y: auto;
+  max-height: 85vh;
+  margin: 0 auto;
+}
+
+.barberos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+.barbero-card {
+  background: #232323;
+  color: #fff;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+.barbero-card.selected {
+  border: 2px solid #FFD700;
+  box-shadow: 0 0 16px #FFD70055;
+  color: #FFD700;
+  background: #181818;
+}
+.foto-barbero {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+  border: 2px solid #FFD700;
+  background: #fff;
+}
+
+.foto-barbero-default {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #222;
+  color: #FFD700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+.horarios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 20px;
+}
+
+.horario-card {
+  background: #181818;
+  color: #fff;
+  border-radius: 18px;
+  padding: 20px 10px 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 1.12rem;
+  border: 2.3px solid transparent;
+  margin-bottom: 0;
+  transition: box-shadow 0.18s, border 0.18s;
+}
+
+.horario-card.selected {
+  color: #FFD700;
+  border-color: #FFD700;
+  box-shadow: 0 0 16px 0 #FFD70060;
+  font-weight: bold;
+}
+
+.btn-dashboard {
+  margin-right: 12px;
+  margin-top: 0;
+}
+

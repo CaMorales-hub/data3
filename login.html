@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - NAXO'S</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/login_styles.css">
+</head>
+<body>
+  <div class="login-container">
+    <h1><i class="fas fa-user-lock"></i> Iniciar Sesión</h1>
+    <form id="loginForm">
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" name="correo" placeholder="Correo electrónico" required>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" name="contrasena" placeholder="Contraseña" required>
+      </div>
+      <label class="recordarme">
+        <input type="checkbox" name="recordar"> Recordarme
+      </label>
+      <div class="botones">
+        <button type="submit" class="btn-login">Entrar</button>
+        <button type="button" class="btn-cancelar" onclick="window.location.href='index.html'">Cancelar</button>
+      </div>
+    </form>
+    <div id="mensajeLogin"></div>
+    <p class="registro">
+      ¿No tienes cuenta?
+      <a href="registro.html">Regístrate aquí</a>
+    </p>
+  </div>
+
+  <script>
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    fetch('login_usuario.php', {
+      method: 'POST',
+      body: new FormData(this)
+    })
+    .then(res => res.text())
+    .then(data => {
+      if(data.startsWith('ok|')){
+        const rol = data.split('|')[1];
+        if(rol === 'admin') window.location.href = 'dashboard_admin.php';
+        else if(rol === 'barbero') window.location.href = 'dashboard_barbero.php';
+        else window.location.href = 'index.php'; // <- Ahora va al inicio personalizado
+      }else{
+        document.getElementById('mensajeLogin').innerText = data;
+      }
+    })
+    .catch(() => {
+      document.getElementById('mensajeLogin').innerText = "Error de conexión con el servidor.";
+    });
+  });
+</script>
+
+</body>
+</html>
